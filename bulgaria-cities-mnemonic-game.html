@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Запомни Градовете на България - Мнемотехники</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .mode-btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .mode-learn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .mode-flashcard {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .mode-quiz {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        
+        .mode-story {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+        
+        .game-area {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            min-height: 500px;
+        }
+        
+        .region-card {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .region-name {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .cities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .city-tag {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .mnemonic-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .story-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .trick-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .visual-hint {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .flashcard {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        
+        .quiz-question {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quiz-option {
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+            transform: scale(1.05);
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #6c757d;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+            height: 100%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .region-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .region-select-btn {
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+        
+        .region-select-btn:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+            transform: scale(1.05);
+        }
+        
+        .region-select-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .hint-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ffc107;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .hint-button:hover {
+            background: #e0a800;
+            transform: scale(1.05);
+        }
+        
+        .hint-text {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .hint-text.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Запомни Градовете на България</h1>
+            <p>Интерактивна игра с мнемотехники и визуални асоциации</p>
+        </div>
+        
+        <div class="mode-selector">
+            <button class="mode-btn mode-learn" onclick="startMode('learn')">
+                📚 Режим Учене
+            </button>
+            <button class="mode-btn mode-flashcard" onclick="startMode('flashcard')">
+                🎴 Флашкарти
+            </button>
+            <button class="mode-btn mode-quiz" onclick="startMode('quiz')">
+                🎯 Квиз
+            </button>
+            <button class="mode-btn mode-story" onclick="startMode('story')">
+                📖 Истории
+            </button>
+        </div>
+        
+        <div class="game-area" id="gameArea">
+            <div style="text-align: center; padding: 50px; color: #6c757d;">
+                <h2>👆 Избери режим за започване</h2>
+                <p style="margin-top: 15px;">Всеки режим използва различни техники за запомняне</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const regionsData = {
+  "regions": [
+    {
+      "name": "Благоевград",
+      "cities": ["Благоевград", "Банско", "Белица", "Гоце Делчев", "Добринище", "Кресна", "Мелник", "Петрич", "Разлог", "Сандански", "Симитли"],
+      "mnemonic": "БлагоБан Бели ГоцеДоб КресМел ПетрРазСанСим",
+      "story": "Благоевград е царят на планините! 🏔️ Банско и Разлог са ски курортите. Сандански и Петрич са на юг при границата. Мелник е най-малкият град. Помни: БЛАГО = БЛизо до ГрАция и Г(Северна Македония)О(чаква)",
+      "visual_hint": "🏔️ Планини Пирин и Рила",
+      "association": "БлаБа = Бла-го-ев-град, Бан-ско (2 най-известни)",
+      "trick": "Банско, Разлог, Добринище = 3-те ски града в едно",
+      "color": "#8B4513"
+    },
+    {
+      "name": "Бургас",
+      "cities": ["Бургас", "Айтос", "Ахелой", "Ахтопол", "Българово", "Каблешково", "Камено", "Карнобат", "Китен", "Малко Търново", "Несебър", "Обзор", "Поморие", "Приморско", "Созопол", "Средец", "Свети Влас", "Царево"],
+      "mnemonic": "Бургас Айтос Ахелой Ахтопол - всички започват с A!",
+      "story": "🌊 МОРСКА област! Несебър, Созопол, Поморие, Приморско = 4-те морски курорта. Китен, Царево, Ахтопол = южното крайбрежие. Карнобат = вътре в областта (не е на море!)",
+      "visual_hint": "🏖️ Черноморско крайбрежие",
+      "association": "НеСоПо = НЕ-себър, СО-зопол, ПО-морие (3 древни градове)",
+      "trick": "Свети Влас = единственият с 2 думи освен Малко Търново",
+      "color": "#4682B4"
+    },
+    {
+      "name": "Варна",
+      "cities": ["Варна", "Аксаково", "Балчик", "Белослав", "Бяла", "Вълчи дол", "Дългопол", "Девня", "Долни чифлик", "Игнатиево", "Провадия"],
+      "mnemonic": "ВАрна АкБалБел = Варна, Аксаково, Балчик, Белослав (северно крайбрежие)",
+      "story": "🐬 СЕВЕРНА МОРСКА област. Балчик = двореца, Варна = морската столица. Девня = химическия завод. Провадия = скалите!",
+      "visual_hint": "🏰 Дворец в Балчик",
+      "association": "Бал-чик = БАЛ в двореца на кралица",
+      "trick": "Само 11 града - малка област!",
+      "color": "#1E90FF"
+    },
+    {
+      "name": "Велико Търново",
+      "cities": ["Велико Търново", "Бяла Черква", "Горна Оряховица", "Дебелец", "Долна Оряховица", "Елена", "Златарица", "Килифарево", "Лясковец", "Павликени", "Полски Тръмбеш", "Свищов"],
+      "mnemonic": "ВЕЛИКО = Велико Търново, ЕЛена, ИКилифарево + Горна и Долна Оряховица",
+      "story": "👑 ЦАРСКАТА област! Велико Търново = старата столица. Свищов = на Дунава. Елена = рибата Elena fish!",
+      "visual_hint": "🏛️ Царевец и средновековна крепост",
+      "association": "2 Оряховици = Горна и Долна (като братя близнаци)",
+      "trick": "Златарица = злато, Килифарево = манастира",
+      "color": "#FFD700"
+    },
+    {
+      "name": "Видин",
+      "cities": ["Видин", "Белоградчик", "Брегово", "Грамада", "Димово", "Дунавци", "Кула"],
+      "mnemonic": "Видин БелоБре = Видин, БЕЛОградчик, БРЕгово",
+      "story": "🏰 СЕВЕРОЗАПАДЕН ъгъл! Видин = на Дунава, Белоградчик = скалите! Само 7 града - най-малката област!",
+      "visual_hint": "🗿 Белоградчишки скали",
+      "association": "БЕЛО-градчик = БЕЛИ скали",
+      "trick": "Най-малко градове = 7 (помни седмицата)",
+      "color": "#A0522D"
+    },
+    {
+      "name": "Враца",
+      "cities": ["Враца", "Бяла Слатина", "Козлодуй", "Криводол", "Мездра", "Мизия", "Оряхово", "Роман"],
+      "mnemonic": "Враца БяКоз = Враца, БЯла слатина, КОЗлодуй",
+      "story": "⚡ АЕЦ областта! Козлодуй = атомната централа. Мездра = в средата. Само 8 града!",
+      "visual_hint": "⚛️ Атомна централа Козлодуй",
+      "association": "КОЗлодуй = КОЗи + електричество",
+      "trick": "Оряхово = ОРЕхи (орЯХОво)",
+      "color": "#32CD32"
+    },
+    {
+      "name": "Габрово",
+      "cities": ["Габрово", "Дряново", "Плачковци", "Севлиево", "Трявна"],
+      "mnemonic": "ГабДряТря = Габрово, Дряново, Трявна (3-те Т-та)",
+      "story": "🎭 ЗАНАЯТЧИЙСКАТА област! Габрово = градът на хумора. Трявна = възрожденската архитектура. Само 5 града - най-малката!",
+      "visual_hint": "😄 Дом на хумора и сатирата",
+      "association": "Габ-ро-во = габровски хумор (скъперници)",
+      "trick": "5 града = колкото пръсти на ръката!",
+      "color": "#FF6347"
+    },
+    {
+      "name": "Добрич",
+      "cities": ["Добрич", "Каварна", "Генерал Тошево", "Тервел"],
+      "mnemonic": "ДобКавГенТер = 4-те града",
+      "story": "🌾 ЖИТНИЦАТА! Добрич = хлебът на България. Каварна = рок фестивала. Само 4 града!",
+      "visual_hint": "🎸 Каварна рок фест",
+      "association": "Ка-вар-на = кафе + варна = 2 морски града близо",
+      "trick": "Генерал Тошево = единственият град с военно звание",
+      "color": "#DAA520"
+    },
+    {
+      "name": "Кърджали",
+      "cities": ["Кърджали", "Ардино", "Джебел", "Крумовград", "Момчилград"],
+      "mnemonic": "КърАрДжКруМом = всички 5",
+      "story": "🕌 ЮЖНАТА област! Кърджали = язовира. Крумовград и Момчилград = двата -града. Само 5 града!",
+      "visual_hint": "💧 Язовир Кърджали",
+      "association": "2 града завършват на -ГРАД = Крумо и Момчил",
+      "trick": "Ардино = пещерите, Джебел = тютюна",
+      "color": "#CD853F"
+    },
+    {
+      "name": "Кюстендил",
+      "cities": ["Кюстендил", "Бобов дол", "Бобошево", "Дупница", "Кочериново", "Рила", "Сапарева баня"],
+      "mnemonic": "КюстБобДупРил = Кюстендил, Бобов дол, Бобошево, Дупница, Рила",
+      "story": "♨️ БАЛНЕОЛОГИЯТА! Кюстендил и Сапарева баня = минералните води. Рила = планината и манастира. Дупница = големия град",
+      "visual_hint": "⛪ Рилски манастир",
+      "association": "2 Боба = Бобов дол и Бобошево",
+      "trick": "Сапарева баня = най-горещия гейзер в Европа!",
+      "color": "#20B2AA"
+    },
+    {
+      "name": "Ловеч",
+      "cities": ["Ловеч", "Априлци", "Летница", "Луковит", "Тетевен", "Троян"],
+      "mnemonic": "ЛовАпрЛетЛукТетТро = 2 с Т, 2 с Л",
+      "story": "🌉 ПОКРИТИЯТ МОСТ! Ловеч = мостът. Троян = керамиката. Априлци = планината. 6 града!",
+      "visual_hint": "🌉 Покрит мост в Ловеч",
+      "association": "ЛуЛе = ЛУковит и ЛЕтница (2 с Л)",
+      "trick": "ТеТро = ТЕтевен и ТРОян (2 с Т)",
+      "color": "#9370DB"
+    },
+    {
+      "name": "Монтана",
+      "cities": ["Монтана", "Берковица", "Бойчиновци", "Брусарци", "Вълчедръм", "Вършец", "Лом"],
+      "mnemonic": "МонБерБойБруВълВърЛом = Мон + 2 Бе + 2 Вь + Лом",
+      "story": "🏔️ БАЛКАНА! Берковица = минералната вода. Лом = на Дунава. Вършец = курорта.",
+      "visual_hint": "🏞️ Балкан планина",
+      "association": "2 Бер = БЕРковица и БЕРковска вода",
+      "trick": "2 Въ = ВЪлчедръм и ВЪршец",
+      "color": "#8FBC8F"
+    },
+    {
+      "name": "Пазарджик",
+      "cities": ["Пазарджик", "Батак", "Белово", "Брацигово", "Велинград", "Ветрен", "Костандово", "Панагюрище", "Пещера", "Ракитово", "Септември"],
+      "mnemonic": "ПазБатБелБраВелВетКосПанПешРакСеп = 11 града",
+      "story": "♨️ СПА ОБЛАСТТА! Велинград = балнео столицата. Батак = язовира. Панагюрище = златния съкровище!",
+      "visual_hint": "🏺 Панагюрско златно съкровище",
+      "association": "3 Бе = БАТак, БЕлово, БРацигово",
+      "trick": "Септември = месеца!",
+      "color": "#DEB887"
+    },
+    {
+      "name": "Перник",
+      "cities": ["Перник", "Батановци", "Брезник", "Земен", "Радомир"],
+      "mnemonic": "ПерБатБрезЗемРад = само 5",
+      "story": "⛏️ ВЪГЛЕНОДОБИВА! Перник = миньорския град. Радомир = близо до София. 5 града само!",
+      "visual_hint": "⛏️ Въглищни мини",
+      "association": "Пер-ник = шахта + ПИК (перник)",
+      "trick": "Най-малката област до София",
+      "color": "#696969"
+    },
+    {
+      "name": "Плевен",
+      "cities": ["Плевен", "Белене", "Гулянци", "Долна Митрополия", "Долни Дъбник", "Искър", "Кнежа", "Койнаре", "Левски", "Никопол", "Пордим", "Славяново"],
+      "mnemonic": "ПлеБелГулДолДолИскКнеКойЛевНикПорСла = 12 града",
+      "story": "🎖️ ОСВОБОДИТЕЛСКАТА област! Плевен = обсадата. Никопол = на Дунава. Левски = футбола!",
+      "visual_hint": "🏰 Панорама Плевенска епопея",
+      "association": "2 Дол = ДОЛна Митрополия и ДОЛни Дъбник",
+      "trick": "Левски = град и футболен отбор",
+      "color": "#4169E1"
+    },
+    {
+      "name": "Пловдив",
+      "cities": ["Пловдив", "Асеновград", "Баня", "Калофер", "Карлово", "Клисура", "Кричим", "Куклен", "Лъки", "Първомай", "Перущица", "Раковски", "Садово", "Сопот", "Хисаря"],
+      "mnemonic": "ПлоАсеБанКалКарКлиКриКукЛъкПърПерРакСадСопХис = 15 града!",
+      "story": "🌹 РОЗОВАТА област! Карлово и Калофер = розите. Пловдив = вечният град. Хисаря = минералните води.",
+      "visual_hint": "🌹 Розова долина",
+      "association": "КаКа = КАлофер и КАрлово (2 К за рози)",
+      "trick": "Асеновград = крепостта Асенова",
+      "color": "#FF1493"
+    },
+    {
+      "name": "Разград",
+      "cities": ["Разград", "Завет", "Исперих", "Кубрат", "Лозница"],
+      "mnemonic": "РазЗавИспКубЛоз = само 5",
+      "story": "🏛️ БУЛГАРСКАТА област! Кубрат = хан Кубрат. Исперих = пак хан. Само 5 града!",
+      "visual_hint": "⚔️ Прабългарски владетели",
+      "association": "2 хана = Кубрат и Исперих",
+      "trick": "Лозница = лозя и вино",
+      "color": "#B8860B"
+    },
+    {
+      "name": "Русе",
+      "cities": ["Русе", "Борово", "Бяла", "Ветово", "Глоджево", "Две могили", "Тутракан"],
+      "mnemonic": "РусБорБяВетГлоДвеТут = 7 града",
+      "story": "🚢 ДУНАВСКАТА област! Русе = Малкото Виена. Тутракан = рибата. Две могили = необичаен град!",
+      "visual_hint": "🏛️ Малко Виена (Русе)",
+      "association": "Тут-ра-кан = ТУТ РАК (раци в Дунава)",
+      "trick": "Две могили = град с число в името!",
+      "color": "#5F9EA0"
+    },
+    {
+      "name": "Силистра",
+      "cities": ["Силистра", "Алфатар", "Главиница", "Дулово"],
+      "mnemonic": "СилАлфГлаДул = само 4",
+      "story": "🦅 ДОБРУДЖАНСКАТА област! Силистра = на Дунава. Алфатар = екзотичен град. 4 града!",
+      "visual_hint": "🏛️ Римска крепост Дуросторум",
+      "association": "Алфа-тар = началото на азбуката",
+      "trick": "Дулово = дулапи? Не! Просто град :)",
+      "color": "#FFDEAD"
+    },
+    {
+      "name": "Сливен",
+      "cities": ["Сливен", "Кермен", "Котел", "Нова Загора"],
+      "mnemonic": "СлиКерКотНов = само 4!",
+      "story": "🏔️ СИНЯ ПЛАНИНА! Сливен = стълбите. Котел = котела в планината. 4 града само!",
+      "visual_hint": "🪜 100-те национални туристически обекта",
+      "association": "Котел = съд за готвене и град",
+      "trick": "Нова Загора = единственият НОВА",
+      "color": "#4682B4"
+    },
+    {
+      "name": "Смолян",
+      "cities": ["Смолян", "Девин", "Доспат", "Златоград", "Мадан", "Неделино", "Рудозем", "Чепеларе"],
+      "mnemonic": "СмоДевДосЗлаМадНедРудЧеп = 8 града",
+      "story": "⛷️ РОДОПСКАТА област! Чепеларе и Пампорово = ските. Девин = водата. Златоград = занаятите!",
+      "visual_hint": "🏔️ Родопи планина",
+      "association": "Злато-град = ЗЛАТО занаяти",
+      "trick": "Доспат = язовира и електроцентралата",
+      "color": "#228B22"
+    },
+    {
+      "name": "София град",
+      "cities": ["София", "Банкя", "Бухово", "Нови Искър"],
+      "mnemonic": "СофБанБухНов = само 4 в столицата!",
+      "story": "🏛️ СТОЛИЦАТА! София = центърът. Банкя = минералните бани. 4 града в столична област!",
+      "visual_hint": "⛪ Александър Невски",
+      "association": "София = средна гора (Софийско поле)",
+      "trick": "Най-малка по площ, но най-голяма по население!",
+      "color": "#FFD700"
+    },
+    {
+      "name": "Софийска",
+      "cities": ["Божурище", "Ботевград", "Годеч", "Долна баня", "Драгоман", "Елин Пелин", "Етрополе", "Златица", "Ихтиман", "Копривщица", "Костенец", "Костинброд", "Момин проход", "Пирдоп", "Правец", "Самоков", "Своге", "Сливница"],
+      "mnemonic": "БожБотГодДолДраЕлиЕтрЗлаИхтКопКосКосМомПирПраСамСвоСли = 18 града!",
+      "story": "🏔️ ОКОЛО СОФИЯ! Самоков = Рила, Ихтиман = магистралата, Копривщица = възраждането!",
+      "visual_hint": "🏘️ Възрожденска архитектура Копривщица",
+      "association": "2 Кос = КОСтенец и КОСтинброд",
+      "trick": "Елин Пелин = писателя и града",
+      "color": "#FFA500"
+    },
+    {
+      "name": "Стара Загора",
+      "cities": ["Стара Загора", "Гълъбово", "Казанлък", "Крън", "Мъглиж", "Раднево", "Чирпан"],
+      "mnemonic": "СтаГълКазКрънМъгРадЧир = 7 града",
+      "story": "🌹 ЕНЕРГИЙНАТА област! Раднево = въглищата. Казанлък = розите и тракийския цар!",
+      "visual_hint": "🏺 Тракийска гробница Казанлък",
+      "association": "Казан-лък = казан с РОЗИ",
+      "trick": "Гълъбово = електроцентралата",
+      "color": "#E9967A"
+    },
+    {
+      "name": "Търговище",
+      "cities": ["Търговище", "Антоново", "Омуртаг", "Опака", "Попово"],
+      "mnemonic": "ТърАнтОмуОпаПоп = 5 града",
+      "story": "🏛️ ИСТОРИЧЕСКА област! Попово = големия град. Омуртаг = ханът. 5 града!",
+      "visual_hint": "📜 Средновековна история",
+      "association": "2 О = Омуртаг и Опака",
+      "trick": "Попово = най-големият след центъра",
+      "color": "#CD5C5C"
+    },
+    {
+      "name": "Хасково",
+      "cities": ["Хасково", "Димитровград", "Ивайловград", "Любимец", "Свиленград", "Симеоновград", "Харманли"],
+      "mnemonic": "ХасДимИваЛюбСвиСимХар = 3 с -ГРАД!",
+      "story": "🗿 ЮЖНАТА граница! Свиленград = границата с Турция. 3 града завършват на -ГРАД!",
+      "visual_hint": "🗽 Богородица - най-високата статуя",
+      "association": "3 града = Димитро-ГРАД, Ивайло-ГРАД, Симеоно-ГРАД",
+      "trick": "Хасково = статуята на Богородица (32м)",
+      "color": "#BC8F8F"
+    },
+    {
+      "name": "Шумен",
+      "cities": ["Шумен", "Велики Преслав", "Върбица", "Каспичан", "Нови пазар", "Смядово"],
+      "mnemonic": "ШумВелВърКасНовСмя = 6 града",
+      "story": "👑 ПЪРВАТА СТОЛИЦА! Велики Преслав = средновековната столица. Шумен = конника на Плиска!",
+      "visual_hint": "🐎 Шуменски конник (паметник 1300 години България)",
+      "association": "Велики Преслав = ВЕЛИКА столица",
+      "trick": "Нови пазар = пазара в миналото",
+      "color": "#DDA0DD"
+    },
+    {
+      "name": "Ямбол",
+      "cities": ["Ямбол", "Болярово", "Елхово"],
+      "mnemonic": "ЯмБолЕл = само 3!",
+      "story": "🌾 ТУНДЖАНСКАТА област! Ямбол = на река Тунджа. Елхово = на границата. Само 3 града!",
+      "visual_hint": "🏛️ Безистен (покрит пазар)",
+      "association": "Ел-хо-во = ЕЛ-ха дърво",
+      "trick": "Най-малко градове с Видин и Силистра!",
+      "color": "#F0E68C"
+    }
+  ]
+};
+
+        let currentMode = '';
+        let currentIndex = 0;
+        let quizScore = 0;
+        let quizTotal = 0;
+        let selectedRegions = [];
+
+        function startMode(mode) {
+            currentMode = mode;
+            currentIndex = 0;
+            quizScore = 0;
+            quizTotal = 0;
+            
+            const gameArea = document.getElementById('gameArea');
+            
+            if (mode === 'learn') {
+                showLearnMode();
+            } else if (mode === 'flashcard') {
+                showFlashcardMode();
+            } else if (mode === 'quiz') {
+                showRegionSelector();
+            } else if (mode === 'story') {
+                showStoryMode();
+            }
+        }
+
+        function showLearnMode() {
+            const region = regionsData.regions[currentIndex];
+            const gameArea = document.getElementById('gameArea');
+            
+            const progress = ((currentIndex + 1) / regionsData.regions.length * 100).toFixed(0);
+            
+            gameArea.innerHTML = `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%">
+                        ${currentIndex + 1} / ${regionsData.regions.length}
+                    </div>
+                </div>
+                
+                <div class="region-card" style="background: linear-gradient(135deg, ${region.color}33 0%, ${region.color}66 100%)">
+                    <div class="visual-hint">${region.visual_hint}</div>
+                    <div class="region-name">${region.name}</div>
+                    
+                    <div class="cities-list">
+                        ${region.cities.map(city => `<span class="city-tag">${city}</span>`).join('')}
+                    </div>
+                    
+                    <div class="mnemonic-box">
+                        <strong>🧠 Мнемотехника:</strong><br>
+                        ${region.mnemonic}
+                    </div>
+                    
+                    <div class="story-box">
+                        <strong>📖 История:</strong><br>
+                        ${region.story}
+                    </div>
+                    
+                    <div class="trick-box">
+                        <strong>💡 Трик за запомняне:</strong><br>
+                        ${region.trick}
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #e7f3ff; border-radius: 8px;">
+                        <strong>🔗 Асоциация:</strong> ${region.association}
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn" onclick="prevRegion()" ${currentIndex === 0 ? 'disabled' : ''}>
+                        ← Предишна
+                    </button>
+                    <button class="nav-btn" onclick="nextRegion()" ${currentIndex === regionsData.regions.length - 1 ? 'disabled' : ''}>
+                        Следваща →
+                    </button>
+                </div>
+            `;
+        }
+
+        function showFlashcardMode() {
+            const region = regionsData.regions[currentIndex];
+            const gameArea = document.getElementById('gameArea');
+            
+            const progress = ((currentIndex + 1) / regionsData.regions.length * 100).toFixed(0);
+            
+            gameArea.innerHTML = `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%">
+                        ${currentIndex + 1} / ${regionsData.regions.length}
+                    </div>
+                </div>
+                
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="flashcard-front">
+                        <div class="visual-hint">${region.visual_hint}</div>
+                        <h2 style="font-size: 2.5em; margin-top: 20px;">${region.name}</h2>
+                        <p style="margin-top: 20px; color: #666;">👆 Кликни за градовете</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="cities-list" style="justify-content: center;">
+                            ${region.cities.map(city => `<span class="city-tag">${city}</span>`).join('')}
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                            <strong>🧠 ${region.mnemonic}</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn" onclick="prevFlashcard()" ${currentIndex === 0 ? 'disabled' : ''}>
+                        ← Предишна
+                    </button>
+                    <button class="nav-btn" onclick="nextFlashcard()" ${currentIndex === regionsData.regions.length - 1 ? 'disabled' : ''}>
+                        Следваща →
+                    </button>
+                </div>
+            `;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function showStoryMode() {
+            const region = regionsData.regions[currentIndex];
+            const gameArea = document.getElementById('gameArea');
+            
+            const progress = ((currentIndex + 1) / regionsData.regions.length * 100).toFixed(0);
+            
+            gameArea.innerHTML = `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress}%">
+                        ${currentIndex + 1} / ${regionsData.regions.length}
+                    </div>
+                </div>
+                
+                <div class="region-card" style="background: linear-gradient(135deg, ${region.color}33 0%, ${region.color}66 100%)">
+                    <div class="visual-hint">${region.visual_hint}</div>
+                    <div class="region-name">${region.name}</div>
+                    
+                    <div class="story-box" style="font-size: 1.3em; line-height: 1.8;">
+                        ${region.story}
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 20px; background: white; border-radius: 10px;">
+                        <h3>📝 Градове (${region.cities.length}):</h3>
+                        <div class="cities-list" style="margin-top: 15px;">
+                            ${region.cities.map(city => `<span class="city-tag">${city}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn" onclick="prevStory()" ${currentIndex === 0 ? 'disabled' : ''}>
+                        ← Предишна
+                    </button>
+                    <button class="nav-btn" onclick="nextStory()" ${currentIndex === regionsData.regions.length - 1 ? 'disabled' : ''}>
+                        Следваща →
+                    </button>
+                </div>
+            `;
+        }
+
+        function showRegionSelector() {
+            const gameArea = document.getElementById('gameArea');
+            
+            gameArea.innerHTML = `
+                <h2 style="text-align: center; margin-bottom: 20px;">Избери области за тестване:</h2>
+                <div class="region-selector">
+                    ${regionsData.regions.map((region, index) => `
+                        <div class="region-select-btn" onclick="toggleRegion(${index})">
+                            ${region.visual_hint}<br>
+                            <strong>${region.name}</strong><br>
+                            <small>${region.cities.length} града</small>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="nav-btn" style="background: #28a745; font-size: 1.2em; padding: 15px 40px;" onclick="startQuiz()">
+                        Започни Тест
+                    </button>
+                </div>
+            `;
+        }
+
+        function toggleRegion(index) {
+            const buttons = document.querySelectorAll('.region-select-btn');
+            const button = buttons[index];
+            
+            if (selectedRegions.includes(index)) {
+                selectedRegions = selectedRegions.filter(i => i !== index);
+                button.classList.remove('selected');
+            } else {
+                selectedRegions.push(index);
+                button.classList.add('selected');
+            }
+        }
+
+        function startQuiz() {
+            if (selectedRegions.length === 0) {
+                alert('Моля избери поне една област!');
+                return;
+            }
+            
+            quizScore = 0;
+            quizTotal = 0;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const regionIndex = selectedRegions[Math.floor(Math.random() * selectedRegions.length)];
+            const region = regionsData.regions[regionIndex];
+            const city = region.cities[Math.floor(Math.random() * region.cities.length)];
+            
+            // Generate wrong answers
+            const wrongRegions = regionsData.regions.filter((r, i) => i !== regionIndex);
+            const wrongAnswers = [];
+            while (wrongAnswers.length < 3 && wrongRegions.length > 0) {
+                const randomIndex = Math.floor(Math.random() * wrongRegions.length);
+                wrongAnswers.push(wrongRegions[randomIndex].name);
+                wrongRegions.splice(randomIndex, 1);
+            }
+            
+            const allAnswers = [region.name, ...wrongAnswers].sort(() => Math.random() - 0.5);
+            
+            const gameArea = document.getElementById('gameArea');
+            
+            gameArea.innerHTML = `
+                <div class="score-display">
+                    🎯 Резултат: ${quizScore} / ${quizTotal}
+                </div>
+                
+                <div class="quiz-question">
+                    В коя област се намира градът<br>
+                    <span style="color: #667eea; font-size: 1.3em;">${city}</span>?
+                </div>
+                
+                <div class="quiz-options">
+                    ${allAnswers.map(answer => `
+                        <div class="quiz-option" onclick="checkAnswer('${answer}', '${region.name}')">
+                            ${answer}
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <button class="hint-button" onclick="showHint('${regionIndex}')">
+                    💡 Покажи Подсказка
+                </button>
+                
+                <div class="hint-text" id="hintText">
+                    <strong>Подсказка:</strong><br>
+                    ${region.trick}
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="nav-btn" onclick="showRegionSelector()">
+                        Върни се към избор
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkAnswer(selectedAnswer, correctAnswer) {
+            quizTotal++;
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (option.textContent.trim() === correctAnswer) {
+                    option.classList.add('correct');
+                }
+                if (option.textContent.trim() === selectedAnswer && selectedAnswer !== correctAnswer) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (selectedAnswer === correctAnswer) {
+                quizScore++;
+            }
+            
+            setTimeout(() => {
+                showQuizQuestion();
+            }, 2000);
+        }
+
+        function showHint(regionIndex) {
+            document.getElementById('hintText').classList.add('show');
+        }
+
+        function nextRegion() {
+            if (currentIndex < regionsData.regions.length - 1) {
+                currentIndex++;
+                showLearnMode();
+            }
+        }
+
+        function prevRegion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showLearnMode();
+            }
+        }
+
+        function nextFlashcard() {
+            if (currentIndex < regionsData.regions.length - 1) {
+                currentIndex++;
+                showFlashcardMode();
+            }
+        }
+
+        function prevFlashcard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showFlashcardMode();
+            }
+        }
+
+        function nextStory() {
+            if (currentIndex < regionsData.regions.length - 1) {
+                currentIndex++;
+                showStoryMode();
+            }
+        }
+
+        function prevStory() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showStoryMode();
+            }
+        }
+    </script>
+</body>
+</html>
